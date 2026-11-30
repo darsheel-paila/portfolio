@@ -1,19 +1,19 @@
 const PROJECTS = [
   {
     id: "scavenger",
-    title: "Scavenger (in progress)",
+    title: "The Looter",
     shortDesc:
-      "A cheap aquatic trash-collecting robot I am currently designing for the LitterLoot initiative to scalably reduce plastics in lakes, ponds, and similar-sized water bodies.",
+      "Flagship surface trash-cleaning robot for LitterLoot — designed and built from scratch since founding, deployed across lakes and rivers in DFW, and engineered to cost over 30× less than commercial aquatic vessels.",
     image: "images/scavenger.png",
-    alt: "Scavenger",
+    alt: "The Looter",
     sections: [
       {
         heading: "Overview",
-        body: "Planning to complete the design with servo-powered trash-funneling nets, guardrails, IP68 propellers, a microcontroller, FPV camera, IR feedback system, an IMU, and a PSU. The robot is composed of PVC and Coroplast.",
+        body: "Since LitterLoot’s founding phase, I have single-handedly designed and built the original prototypes for The Looter — a 3′ × 3′ × 1′ trash-cleaning robot — in my garage and backyard from the ground up. The platform targets scalable plastic and debris recovery in lakes, ponds, and similar water bodies across the DFW area.",
       },
       {
         heading: "Development",
-        body: "Add your development notes here — design iterations, prototyping milestones, testing results, and technical challenges.",
+        body: "I deploy The Looter at lakes and rivers around DFW and am developing a LEGO/IKEA-adjacent instructional assembly booklet for the flagship design so chapters can replicate builds with clearer, more accessible steps. LitterLoot now spans three chapters across DFW; the work was featured on NBC-5 (KXAS-TV), reaching about 8 million viewers across 32 North Texas counties. Through iterative hardware choices and fabrication, we cut robot costs to over 30× below commercial aquatic surface vessels, bringing the flagship build under $1,000.",
       },
     ],
   },
