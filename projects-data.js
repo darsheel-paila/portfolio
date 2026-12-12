@@ -1,133 +1,85 @@
-const PROJECTS = [
-  {
-    id: "scavenger",
-    title: "The Looter",
-    shortDesc:
-      "Flagship surface trash-cleaning robot for LitterLoot — designed and built from scratch since founding, deployed across lakes and rivers in DFW, and engineered to cost over 30× less than commercial aquatic vessels.",
-    image: "images/scavenger.png",
-    alt: "The Looter",
-    sections: [
-      {
-        heading: "Overview",
-        body: "Since LitterLoot’s founding phase, I have single-handedly designed and built the original prototypes for The Looter — a 3′ × 3′ × 1′ trash-cleaning robot — in my garage and backyard from the ground up. The platform targets scalable plastic and debris recovery in lakes, ponds, and similar water bodies across the DFW area.",
-      },
-      {
-        heading: "Development",
-        body: "I deploy The Looter at lakes and rivers around DFW and am developing a LEGO/IKEA-adjacent instructional assembly booklet for the flagship design so chapters can replicate builds with clearer, more accessible steps. LitterLoot now spans three chapters across DFW; the work was featured on NBC-5 (KXAS-TV), reaching about 8 million viewers across 32 North Texas counties. Through iterative hardware choices and fabrication, we cut robot costs to over 30× below commercial aquatic surface vessels, bringing the flagship build under $1,000.",
-      },
-    ],
-  },
-  {
-    id: "dexter",
-    title: "Dexter",
-    shortDesc:
-      "A 3D printed robotic hand I designed from scratch with 6 degrees of freedom, controlled real-time by processed myoelectric signals.",
-    image: "images/Dexter.png",
-    alt: "Dexter",
-    sections: [
-      {
-        heading: "Overview",
-        body: "The joint Dexter-CRN system placed 4th out of over 40 projects in the robotics category (ROBO) in the Dallas Regional Science and Engineering Fair. Designed in Autodesk Fusion 360.",
-      },
-      {
-        heading: "Development",
-        body: "Add your development notes here — CAD design process, myoelectric signal processing, servo control, and competition results.",
-      },
-    ],
-    supplemental: {
-      heading: "Demonstration",
-      body: "Mechanical impedance, gesture localization, and latency demonstration of Dexter in a real-time video.",
-      media: {
-        src: "images/Dexter.gif",
-        alt: "Dexter demonstration video",
-      },
-    },
-  },
-  {
-    id: "scout",
-    title: "S.C.O.U.T",
-    shortDesc:
-      "A 2-axis robot dog built in CAD and driven using Arduino, a custom PCB to handle high current draw, servos, and mechanical linkages.",
-    image: "images/scout.png",
-    alt: "S.C.O.U.T",
-    sections: [
-      {
-        heading: "Overview",
-        body: "Designed in Onshape with a custom PCB for high-current servo control and mechanical linkages for 2-axis movement.",
-      },
-      {
-        heading: "Development",
-        body: "Add your development notes here — PCB design, Arduino firmware, mechanical linkage design, and testing.",
-      },
-    ],
-  },
-  {
-    id: "purifier",
-    title: "Duomorphic Photocatalytic-SODIS Purifier",
-    shortDesc:
-      "A water purification system I designed through 2 major iterations to compare photocatalysis and SODIS purification methods.",
-    image: "images/EEI.png",
-    alt: "Duomorphic Purifier",
-    sections: [
-      {
-        heading: "Overview",
-        body: "Placed 3rd at the Dallas EEI Research Symposium. Designed in Autodesk Fusion 360 through two major design iterations.",
-      },
-      {
-        heading: "Development",
-        body: "Add your development notes here — iteration comparisons, purification testing methodology, and research findings.",
-      },
-    ],
-  },
-  {
-    id: "bobby",
-    title: "Bobby",
-    shortDesc:
-      "The full design of “Bobby,” my team’s robot, which I fully designed as the team’s CAD designer during the 2025–2026 FIRST Tech Challenge DECODE season.",
-    image: "images/robotFTC.png",
-    alt: "Bobby",
-    sections: [
-      {
-        heading: "Overview",
-        body: "Designed in Autodesk Fusion 360 as the team's CAD designer for the 2025–2026 FIRST Tech Challenge DECODE season.",
-      },
-      {
-        heading: "Development",
-        body: "Add your development notes here — mechanism design, competition strategy integration, and build iterations.",
-      },
-    ],
-  },
-  {
-    id: "renovation",
-    title: "Renovation",
-    shortDesc: "Custom model of my house after a 2-story renovation.",
-    image: "images/Screenshot 2025-10-11 163315.png",
-    alt: "Renovation",
-    sections: [
-      {
-        heading: "Overview",
-        body: "Designed in Autodesk Revit as a custom model of my house after a 2-story renovation.",
-      },
-      {
-        heading: "Development",
-        body: "Add your development notes here — modeling process, architectural details, and Revit workflow.",
-      },
-    ],
-  },
+/*
+  Project registry. Each project lives in its own file in content/ and
+  registers itself with defineProject({...}). To add a project, create
+  content/<name>.js and add a <script> tag for it in projects.html and
+  project.html. Projects appear in the order the script tags are listed.
+
+  Project fields
+    id        used in the URL: project.html?p=<id>
+    title, summary
+    category  "builds" (default) or "art-games"; see PROJECT_CATEGORIES below
+    image, alt  cover image (optional; a placeholder icon is shown without one)
+    status    "In progress" or "Completed"          (optional)
+    dates     e.g. "Apr 2026 – present"             (optional)
+    updated   e.g. "Dec 2026"                       (optional)
+    tags      ["Robotics", "CAD"]                   (optional)
+    facts     [["Role", "Founding engineer"], ...]  (optional)
+    stats     [{ value: "$95", label: "prototype cost" }, ...]  (optional)
+    sections  [{ heading: "Overview", blocks: [ ...blocks ] }, ...]
+
+  Blocks (anything inside a section's blocks array)
+    `Text`                      Paragraphs; leave a blank line between them.
+                                Supports **bold**, *italic*, [links](https://...).
+    { subheading: "..." }
+    { image: "images/x.jpg", alt: "...", caption: "..." }
+    { gallery: [{ image, alt, caption }, ...], caption: "...", ratio: "3 / 4" }
+                                ratio is the thumbnail crop (default "4 / 3";
+                                use "3 / 4" for portrait photos).
+    { video: "images/x.mp4" or a YouTube link, caption: "..." }
+    { list: ["...", "..."], ordered: true }
+    { note: "...", label: "Lesson learned" }
+    { specs: [["Mass", "2.4 kg"], ...] }
+    { table: { head: ["Model", "RMSE"], rows: [["FFN", "292"], ...] }, caption: "..." }
+    { log: [{ date: "Apr 2026", title: "...", text: `...`, blocks: [...] }, ...] }
+    { html: "<p>raw HTML</p>" }
+
+  Every image can be clicked to enlarge. Put new photos in images/<project>/.
+*/
+
+const PROJECTS = [];
+
+// Sections of the projects page, in display order. icon is the Font Awesome
+// icon shown on cards that have no cover image.
+const PROJECT_CATEGORIES = [
+  { id: "builds", title: "builds & research", icon: "fa-gear" },
+  { id: "art-games", title: "art & games", icon: "fa-gamepad" },
 ];
 
-function getProjectById(id) {
-  if (id === "dexter-demo") id = "dexter";
-  return PROJECTS.find((p) => p.id === id);
+// Old or alternate ids that should still open the right project.
+const PROJECT_ALIASES = {
+  "dexter-demo": "dexter",
+  looter: "scavenger",
+  smu: "wind-wake",
+};
+
+function defineProject(project) {
+  PROJECTS.push(project);
 }
 
-function getProjectIndex(id) {
-  return PROJECTS.findIndex((p) => p.id === id);
+function resolveProjectId(id) {
+  return PROJECT_ALIASES[id] || id;
+}
+
+function getProjectCategory(project) {
+  return PROJECT_CATEGORIES.find((c) => c.id === project.category) || PROJECT_CATEGORIES[0];
+}
+
+function getProjectsInCategory(categoryId) {
+  return PROJECTS.filter((p) => getProjectCategory(p).id === categoryId);
+}
+
+// Every project, grouped by category, in the order the site shows them.
+function getOrderedProjects() {
+  return PROJECT_CATEGORIES.flatMap((c) => getProjectsInCategory(c.id));
+}
+
+function getProjectById(id) {
+  return PROJECTS.find((p) => p.id === resolveProjectId(id));
 }
 
 function getAdjacentProject(id, direction) {
-  const index = getProjectIndex(id);
+  const ordered = getOrderedProjects();
+  const index = ordered.findIndex((p) => p.id === resolveProjectId(id));
   if (index === -1) return null;
-  const next = (index + direction + PROJECTS.length) % PROJECTS.length;
-  return PROJECTS[next];
+  return ordered[(index + direction + ordered.length) % ordered.length];
 }

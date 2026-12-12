@@ -129,6 +129,8 @@ for (let i = 0; i < 30; i++) {
 
 window.addEventListener("resize", syncPageLayers);
 window.addEventListener("load", syncPageLayers);
+// Project pages grow as their content renders and lazy images load.
+new ResizeObserver(syncPageLayers).observe(document.body);
 
 document.getElementById("message-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -257,15 +259,18 @@ document
     link.addEventListener("blur", scheduleAccentReset);
   });
 
+// Links rendered after load (project dropdown and project write-ups)
+const LATE_ACCENT_LINKS = ".project-dropdown a, .doc-toc a, .doc-article a, .doc-pager a";
+
 document.body.addEventListener("mouseover", (e) => {
-  const link = e.target.closest(".project-dropdown a");
+  const link = e.target.closest(LATE_ACCENT_LINKS);
   if (!link) return;
   cancelAccentReset();
   setAccentFromElement(link);
 });
 
 document.body.addEventListener("mouseout", (e) => {
-  if (e.target.closest(".project-dropdown a")) {
+  if (e.target.closest(LATE_ACCENT_LINKS)) {
     scheduleAccentReset();
   }
 });
