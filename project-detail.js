@@ -61,7 +61,7 @@ function renderGallery(block) {
   const ratio = /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(block.ratio || "") ? block.ratio : "";
   return `
     <div class="doc-gallery-wrap">
-      <div class="doc-gallery"${ratio ? ` style="--gallery-ratio: ${ratio}"` : ""}>
+      <div class="doc-gallery${block.fit === "contain" ? " doc-gallery--contain" : ""}"${ratio ? ` style="--gallery-ratio: ${ratio}"` : ""}>
         ${block.gallery.map(renderFigure).join("")}
       </div>
       ${block.caption ? `<p class="doc-gallery-caption">${formatInline(block.caption)}</p>` : ""}

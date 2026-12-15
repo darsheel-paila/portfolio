@@ -24,7 +24,9 @@
     { image: "images/x.jpg", alt: "...", caption: "..." }
     { gallery: [{ image, alt, caption }, ...], caption: "...", ratio: "3 / 4" }
                                 ratio is the thumbnail crop (default "4 / 3";
-                                use "3 / 4" for portrait photos).
+                                use "3 / 4" for portrait photos). Add
+                                fit: "contain" to show CAD renders and
+                                diagrams whole instead of cropping them.
     { video: "images/x.mp4" or a YouTube link, caption: "..." }
     { list: ["...", "..."], ordered: true }
     { note: "...", label: "Lesson learned" }

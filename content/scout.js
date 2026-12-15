@@ -72,12 +72,35 @@ defineProject({
     {
       heading: "Electronics",
       blocks: [
-        `An Arduino Uno commands the servos through a PCA9685 servo controller. Servos draw a lot of current, so I designed a custom PCB to handle the high current draw.`,
+        `An Arduino Uno commands the servos through a PCA9685 servo controller. Servos draw a lot of current, so I designed a custom PCB to handle the high current draw — starting with a simple servo-power board and iterating to a PCA9685 breakout shaped around the chassis.`,
+        {
+          image: "images/scout/pcb-initial-schematic.png",
+          alt: "Initial green PCB layout with eight servo headers, a bulk capacitor, and power input",
+          caption:
+            "Initial board (schematic / layout view): eight servo headers, a shared power bus, and a bulk capacitor.",
+        },
         {
           image: "images/PCB.png",
-          alt: "Layout of the custom servo power PCB",
+          alt: "Early layout of the custom servo power PCB with dimensioned outline",
           caption:
-            "Custom PCB: eight servo headers share one wide power trace and a bulk capacitor, with the signal lines broken out to a separate header.",
+            "An earlier routing pass of the same idea: signal headers above, power and capacitor on the right.",
+        },
+        {
+          ratio: "16 / 10",
+          fit: "contain",
+          caption: "Final PCA9685 board — layout and 3D.",
+          gallery: [
+            {
+              image: "images/scout/pcb-final-layout.png",
+              alt: "Final PCB layout for a PCA9685 16-channel PWM board with servo headers and I2C pads",
+              caption: "Final layout.",
+            },
+            {
+              image: "images/scout/pcb-final-3d.png",
+              alt: "3D render of the finished dark-blue PCA9685 servo driver PCB",
+              caption: "Final board in 3D.",
+            },
+          ],
         },
       ],
     },

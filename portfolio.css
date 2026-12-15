@@ -1294,6 +1294,11 @@ img[data-zoomable] {
   object-fit: cover;
 }
 
+/* fit: "contain" shows each image whole instead of cropping it to the ratio */
+.doc-gallery--contain img {
+  object-fit: contain;
+}
+
 .doc-gallery-caption {
   margin: 0.6rem 0 0;
   font-size: 0.85rem;
